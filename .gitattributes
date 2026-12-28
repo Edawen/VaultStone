@@ -1,0 +1,3 @@
+# Git stores text with LF; Windows may show it with CRLF. Shell scripts must keep LF.
+* text=auto
+*.sh text eol=lf

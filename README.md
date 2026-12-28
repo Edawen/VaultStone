@@ -1,0 +1,95 @@
+# Vault Stone
+
+**v1.0.0** - a mod for the [ACEmulator](https://emulator.ac/) server (Asheron's Call)
+
+A red stone in town. Use it, and a storage window opens that all characters of your account share. One character puts things in, the next one takes them out: no more dropping things on the ground and hoping while you log in with the other character.
+
+- Every stone opens the same vault, in whatever town it stands.
+- Every account has its own vault. Players of other accounts can't see it, open it or take from it.
+- 100 things and 7 packs by default; packs keep what is in them.
+- Players need no new files. The stone is made from things that the 2013 game already has.
+- Nothing is written to ACE's world database.
+
+## Install
+
+1. Take `VaultStone.dll` and `Meta.json` (from the release zip, folder `mod/VaultStone`, or build them, see below).
+2. Put both into a folder `VaultStone` in the server's mods folder. That is `ModsDirectory` in the server's `Config.js`, for example `D:\ace\mods\VaultStone`.
+3. Start the server. The console says
+
+   ```
+   [VaultStone] v1.0.0: 1 stone(s), 100 slots for each account
+   ```
+
+   and, as soon as somebody comes near Holtburg, `[VaultStone] stone placed in Holtburg`.
+4. The first stone stands in Holtburg next to the blue Bind Stone, at 42.2N 33.8E. For more stones see the command below.
+
+**Update:** stop the server, replace the two files, start it. Settings and vaults stay.
+**Remove:** stop the server, delete the folder. What is in the vaults stays in the database and is back when the mod is back.
+
+Made for ACE 1.79.4861 (.NET 10). After an update of ACE the mod may need to be built again.
+
+## Use
+
+Double-click the stone (or select it and press R). Drag things in and out. The window closes when you use the stone again, walk away or log out.
+
+Attuned things are refused. That is ACE's own rule for chests.
+
+## Admin commands
+
+| Command | What it does |
+|---|---|
+| `/vaultstone list` | shows all stones |
+| `/vaultstone here Rithwic` | puts a stone called Rithwic where you stand, or moves it there |
+| `/vaultstone remove Rithwic` | takes it away; the vaults are not touched |
+
+## Settings.json
+
+Made at the first start, next to the dll. Restart the server after a change.
+
+| Setting | Meaning |
+|---|---|
+| `ItemSlots` | things in a vault, 1 to 255 (100) |
+| `PackSlots` | packs in a vault, 0 to 24 (7) |
+| `StonePalette` | color of the crystal: 67115370 (0x0400196A) = red, 0 = blue like the Bind Stone |
+| `Stones` | name and place of every stone. `Cell`, `X`, `Y`, `Z` are what `/loc` shows; `Z` = 0 means "on the ground" |
+
+If you make a vault smaller than what is already in it, nothing is lost, but nothing more goes in.
+
+## Build it yourself
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download) and the folder of your ACE server.
+
+```
+cd src
+dotnet build -c Release -p:AceDir=D:\ace\server
+```
+
+The result is in `src\bin\Release`: `VaultStone.dll` and `Meta.json`.
+
+## What is where
+
+| | |
+|---|---|
+| `src/Mod.cs` | start and stop, placing the stones, the command, the three changes to ACE |
+| `src/Stone.cs` | the place in town: looks who is near and brings their vaults |
+| `src/VaultBox.cs` | the vault: who may open it, how it is saved |
+| `src/Vaults.cs` | finds the vaults in the database and reads them |
+| `src/Weenies.cs` | what the two things are made of |
+| `src/Settings.cs` | Settings.json |
+| `docs/HOW_IT_WORKS.md` | how it works and why it is made like that; **start here to learn from it** |
+| `test/` | the automatic test (only for a test server) |
+| `CHANGELOG.md` | what changed in which version |
+
+## Known limits
+
+- Tried with the real 2013 game: seeing the stone, opening the vault, putting a sack in, and finding it there with another character. Everything else was tested with simulated players inside a real server, see `test/`.
+- Two real players at the same stone at the same time have not been tried yet, only simulated ones.
+- Make a backup of the database `ace_shard` before you trust any mod with your best things.
+
+## License
+
+Copyright © 2026 Edward Teach Computing
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See [LICENSE](LICENSE). It is the license of ACEmulator, whose code this mod builds on.
+
+Asheron's Call was made by Turbine, Inc. This project has no connection with Turbine or Warner Bros. and contains none of the game's files.

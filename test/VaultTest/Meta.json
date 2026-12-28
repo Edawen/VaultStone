@@ -1,0 +1,10 @@
+{
+  "Name": "VaultTest",
+  "Author": "Edward Teach Computing",
+  "Description": "Automatic test of VaultStone. Only for a test server.",
+  "Version": "1.0.0",
+  "Priority": 0,
+  "Enabled": true,
+  "HotReload": false,
+  "RegisterCommands": false
+}

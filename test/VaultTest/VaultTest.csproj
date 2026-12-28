@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The automatic test of VaultStone. Copyright (c) 2026 Edward Teach Computing. SPDX-License-Identifier: AGPL-3.0-or-later
+    Build:  dotnet build -c Release -p:AceDir=<folder of the test server> -o <mods folder of the test server>/VaultTest
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>VaultTest</AssemblyName>
+    <RootNamespace>VaultTest</RootNamespace>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AceDir Condition="'$(AceDir)' == ''">D:\ace\testserver</AceDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ACE.Common;ACE.Database;ACE.DatLoader;ACE.Entity;ACE.Server;0Harmony;Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>$(AceDir)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Meta.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

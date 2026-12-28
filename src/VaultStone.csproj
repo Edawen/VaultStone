@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    VaultStone - a mod for the ACEmulator server (Asheron's Call)
+    Copyright (c) 2026 Edward Teach Computing
+    SPDX-License-Identifier: AGPL-3.0-or-later
+
+    Build:  dotnet build -c Release -p:AceDir=D:\ace\server
+    Result: bin\Release\VaultStone.dll and Meta.json, the two files of the mod
+  -->
+  <PropertyGroup>
+    <!-- The one place for the version, apart from Meta.json (ACE shows that one). Keep both and CHANGELOG.md the same. -->
+    <Version>1.0.0</Version>
+    <TargetFramework>net10.0</TargetFramework>             <!-- the one ACE is built for -->
+    <AssemblyName>VaultStone</AssemblyName>
+    <RootNamespace>VaultStone</RootNamespace>
+    <Company>Edward Teach Computing</Company>
+    <Copyright>Copyright © 2026 Edward Teach Computing</Copyright>
+    <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
+    <!-- Folder with ACE.Server.dll of the version that your server runs. -->
+    <AceDir Condition="'$(AceDir)' == ''">D:\ace\server</AceDir>
+  </PropertyGroup>
+
+  <!-- ACE's own files: needed to compile, but not copied (Private = false), because the server has them already. -->
+  <ItemGroup>
+    <Reference Include="ACE.Common;ACE.Database;ACE.DatLoader;ACE.Entity;ACE.Server;0Harmony;Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>$(AceDir)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Meta.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

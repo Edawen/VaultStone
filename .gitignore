@@ -1,0 +1,12 @@
+# built files (the finished mod belongs into a GitHub release, not into the repository)
+mod/
+bin/
+obj/
+# made by the mod at its first start
+Settings.json
+# made by test/run.sh
+test/*.log
+# editors
+.vs/
+.vscode/
+*.user
