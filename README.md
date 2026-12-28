@@ -58,12 +58,17 @@ If you make a vault smaller than what is already in it, nothing is lost, but not
 
 ## Build it yourself
 
-You need:
+You need **the folder of your ACE server** (not the source of ACE), and a development environment, the program that you write, build and examine code in:
 
-- **The folder of your ACE server.** You don't need the source of ACE.
-- **A development environment,** the program that you write, build and examine code in:
-  - [Visual Studio 2026 Community](https://visualstudio.microsoft.com/vs/community/) (Windows, free for one person). In its installer, tick *.NET desktop development*; that brings the .NET 10 SDK along. Visual Studio 2022 is too old for .NET 10.
-  - or [Visual Studio Code](https://code.visualstudio.com/) (Windows, Linux, Mac) with the extension *C# Dev Kit*, and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+**On Windows**
+
+- [Visual Studio 2026 Community](https://visualstudio.microsoft.com/vs/community/), free for one person. In its installer, tick *.NET desktop development*; that brings the .NET 10 SDK along. Visual Studio 2022 is too old for .NET 10.
+- or [Visual Studio Code](https://code.visualstudio.com/) with the extension *C# Dev Kit*, and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+
+**On Linux**
+
+- the .NET 10 SDK: `sudo apt install dotnet-sdk-10.0` (Ubuntu 24.04 and newer), `sudo dnf install dotnet-sdk-10.0` (Fedora), or see [Microsoft's list](https://learn.microsoft.com/dotnet/core/install/linux)
+- Visual Studio Code with *C# Dev Kit*, or [Rider](https://www.jetbrains.com/rider/), which is free as long as you don't earn money with it
 
 Only to build the mod as it is, the SDK alone is enough. Type `dotnet --list-sdks` to see whether it is there: one line must begin with *10*.
 
@@ -71,6 +76,8 @@ Only to build the mod as it is, the SDK alone is enough. Type `dotnet --list-sdk
 cd src
 dotnet build -c Release -p:AceDir=D:\ace\server
 ```
+
+On Linux, write the folder of your server like this: `-p:AceDir=/home/you/ace/Server`. The dll is the same for both.
 
 The result is in `src\bin\Release`: `VaultStone.dll` and `Meta.json`.
 
