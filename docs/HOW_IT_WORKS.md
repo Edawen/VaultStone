@@ -57,7 +57,7 @@ A vault is read once and kept until the server stops. If it were read again each
 If reading fails, the player sees no stone and gets a message. An empty vault would look as if everything were gone, and with the next save it would be.
 
 ### 4. Packs arrive late (`Vaults.Fill`)
-ACE reads the contents of packs by itself, later than the vault. The vault is only shown when those are there too. The trick for finding out when: the database answers in order, so ask one more question and wait for its answer.
+ACE reads the contents of packs by itself, later than the vault. The vault is only shown when those are there too. Each pack says so itself (`InventoryLoaded`), so the mod looks again every 50 ms until all of them do. Up to v1.0.0 it relied on the database answering in order instead. That was nearly always right, and on a busy server sometimes not: the pack looked empty for a moment. The automatic test found it only when the computer had a lot of other work to do.
 
 ### 5. Save both sides (`VaultBox.FinishClose`)
 Moving a thing changes the vault, the thing and the player. ACE saves the thing right away, but the player only now and then. Saving the player when the vault is closed keeps the time short in which a crash could hurt.

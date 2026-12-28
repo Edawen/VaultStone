@@ -158,13 +158,13 @@ public class Mod : IHarmonyMod
     }
 
     /// <summary>
-    /// The admin command <c>/vaultstone list | here &lt;name&gt; | remove &lt;name&gt;</c>. ACE finds it by the attribute, because
+    /// The admin command <c>/vaultstone list | towns | here &lt;name&gt; | remove &lt;name&gt;</c>. ACE finds it by the attribute, because
     /// Meta.json says <c>RegisterCommands</c>.
     /// </summary>
     /// <param name="session">the connection of the player who typed it</param>
     /// <param name="args">the words after the command; the name of a town may have several ("New Holtburg")</param>
     [CommandHandler("vaultstone", AccessLevel.Admin, CommandHandlerFlag.RequiresWorld, 0, "Places and removes Vault Stones",
-        "list | here <name> | remove <name>\n'here' puts the stone of that town where you stand, and moves it if it already has one")]
+        "list | towns | here <name> | remove <name>\n'towns' adds a stone in every town that has none; 'here' puts the stone of that town where you stand, and moves it if it already has one")]
     public static void Command(Session session, params string[] args)
     {
         var verb = args.Length > 0 ? args[0].ToLowerInvariant() : "list";
@@ -181,9 +181,23 @@ public class Mod : IHarmonyMod
             return;
         }
 
+        if (verb == "towns")
+        {
+            var missing = Settings.Towns().Where(t => !Settings.Stones.Any(s => s.Town.Equals(t.Town, StringComparison.OrdinalIgnoreCase))).ToList();
+            Settings.Stones.AddRange(missing);
+            Settings.Save();
+
+            // Those in parts of the world that are loaded now appear at once, the others when somebody comes there.
+            foreach (var block in LandblockManager.GetLoadedLandblocks())
+                foreach (var place in missing.Where(p => p.CellId >> 16 == block.Id.Landblock))
+                    block.EnqueueAction(new ActionEventDelegate(() => Place(block, place)));
+            Say(missing.Count == 0 ? "Every town has its Vault Stone already." : $"Vault Stones added in {missing.Count} towns: {string.Join(", ", missing.Select(m => m.Town))}.");
+            return;
+        }
+
         if (town == "" || (verb != "here" && verb != "remove"))
         {
-            Say("Usage: /vaultstone list | here <name> | remove <name>");
+            Say("Usage: /vaultstone list | towns | here <name> | remove <name>");
             return;
         }
 

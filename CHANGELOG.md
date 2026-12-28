@@ -3,6 +3,13 @@
 Version numbers are `vMAJOR.MINOR.PATCH`: PATCH for corrections, MINOR for new features, MAJOR when the owner of a server has to do something (for example a changed Settings.json).
 The number is in `src/VaultStone.csproj`, `src/Meta.json` and here.
 
+## v1.1.0 - 2026-12-27
+
+- Stones in 25 towns instead of only in Holtburg, each a few steps from the blue Bind Stone. The places were found with the server's own physics (level, nothing within 4 m) and then looked at in the game.
+- New command `/vaultstone towns` adds them to an existing Settings.json. Stones that are already there stay as they are.
+- Corrected: on a busy server, a pack in a vault could look empty when the vault was opened for the first time after a restart, and showed its contents a moment later. Nothing was lost. The vault now waits until every pack has its contents.
+- Vaults, and what is in them, are not changed.
+
 ## v1.0.0 - 2026-12-27
 
 First release.

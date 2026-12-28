@@ -2,7 +2,7 @@
   "Name": "VaultStone",
   "Author": "Edward Teach Computing",
   "Description": "Red stones in towns that open a storage vault shared by all characters of one account.",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Priority": 0,
   "Enabled": true,
   "HotReload": false,

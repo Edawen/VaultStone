@@ -63,20 +63,50 @@ public class Settings
     /// <summary>All stones. Every one opens the same vault.</summary>
     public List<StonePlace> Stones { get; set; } = new();
 
+    /// <summary>
+    /// A place in each of the 25 towns that have a Bind Stone, a few steps from it on free and level ground. All were looked at in the
+    /// game. A new Settings.json starts with these, and <c>/vaultstone towns</c> adds those that are missing.
+    /// </summary>
+    public static List<StonePlace> Towns() => new()
+    {
+        new() { Town = "Al-Arqas", Cell = "0x9058002C", X = 142.7f, Y = 93.7f },
+        new() { Town = "Al-Jalima", Cell = "0x85890029", X = 121.5f, Y = 20.8f },
+        new() { Town = "Arwic", Cell = "0xC5A9000C", X = 38.6f, Y = 93.3f },
+        new() { Town = "Baishi", Cell = "0xCD410016", X = 59.5f, Y = 121.4f },
+        new() { Town = "Cragstone", Cell = "0xBC9F0038", X = 160.5f, Y = 174.4f },
+        new() { Town = "Eastham", Cell = "0xCE950035", X = 158.1f, Y = 99.7f },
+        new() { Town = "Glenden Wood", Cell = "0xA1A40030", X = 141.7f, Y = 168.1f },
+        new() { Town = "Hebian-to", Cell = "0xE74E0023", X = 119.4f, Y = 59f },
+        new() { Town = "Holtburg", Cell = "0xA9B4002A", X = 141.5f, Y = 44.5f },
+        new() { Town = "Khayyaban", Cell = "0x9D43003A", X = 189.6f, Y = 40f },
+        new() { Town = "Lin", Cell = "0xDA3A0040", X = 177.8f, Y = 186.2f },
+        new() { Town = "Lytelthorpe", Cell = "0xBF80003C", X = 188.9f, Y = 86f },
+        new() { Town = "Mayoi", Cell = "0xE532002F", X = 123.2f, Y = 151.5f },
+        new() { Town = "Nanto", Cell = "0xE63D0027", X = 106.5f, Y = 148.2f },
+        new() { Town = "Qalabar", Cell = "0x9722000F", X = 36.9f, Y = 149.5f },
+        new() { Town = "Rithwic", Cell = "0xC88D0009", X = 46.3f, Y = 15.2f },
+        new() { Town = "Samsur", Cell = "0x987B0008", X = 17f, Y = 172.3f },
+        new() { Town = "Sawato", Cell = "0xC95B0027", X = 116.2f, Y = 159f },
+        new() { Town = "Shoushi", Cell = "0xDA550020", X = 93.6f, Y = 177.8f },
+        new() { Town = "Tou-Tou", Cell = "0xF559003D", X = 181.6f, Y = 102.8f },
+        new() { Town = "Tufa", Cell = "0x856D0030", X = 133.4f, Y = 189.4f },
+        new() { Town = "Uziz", Cell = "0xA25F0038", X = 154.6f, Y = 182.3f },
+        new() { Town = "Yanshi", Cell = "0xB470002D", X = 132.7f, Y = 112.1f },
+        new() { Town = "Yaraq", Cell = "0x7D640012", X = 54.2f, Y = 38.1f },
+        new() { Town = "Zaikhal", Cell = "0x8090001A", X = 75.5f, Y = 37.1f },
+    };
+
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
 
     private static string FilePath => Path.Combine(Path.GetDirectoryName(typeof(Settings).Assembly.Location) ?? ".", "Settings.json");
 
-    /// <summary>Reads Settings.json, or makes one with a stone in Holtburg if there is none.</summary>
+    /// <summary>Reads Settings.json, or makes one with a stone in every town if there is none.</summary>
     public static Settings Load()
     {
         if (File.Exists(FilePath))
             return JsonSerializer.Deserialize<Settings>(File.ReadAllText(FilePath)) ?? new Settings();
 
-        var fresh = new Settings
-        {
-            Stones = { new StonePlace { Town = "Holtburg", Cell = "0xA9B40032", X = 141.5f, Y = 44.5f } }     // next to the Bind Stone
-        };
+        var fresh = new Settings { Stones = Towns() };
         fresh.Save();
         return fresh;
     }

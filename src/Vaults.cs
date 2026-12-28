@@ -63,6 +63,9 @@ internal static class Vaults
     /// <summary>Minutes until a vault that could not be read is tried again.</summary>
     private const double RetryMinutes = 5;
 
+    /// <summary>Seconds that the contents of the packs in a vault may take to arrive.</summary>
+    private const double PackSeconds = 60;
+
     /// <summary>Protects the two tables below.</summary>
     private static readonly object Lock = new();
 
@@ -141,18 +144,28 @@ internal static class Vaults
                 return;
             }
 
-            // CRITICAL. A pack in the vault asks the database for its own contents, and puts them in on the world's thread. If the vault
-            // were shown before that, the pack would look empty. The database answers in the order of the questions, so one more
-            // question (for a container that doesn't exist) is answered after those of the packs; then once around the world's queue,
-            // and everything is in place.
-            DatabaseManager.Shard.GetInventoryInParallel(uint.MaxValue, false,
-                _ => WorldManager.EnqueueAction(new ActionEventDelegate(() => Finish(vault, box, account, false))));
+            // CRITICAL. A pack in the vault asks the database for its own contents, and they arrive a moment later. If the vault were
+            // shown before that, the pack would look empty.
+            WaitForPacks(vault, box, account, DateTime.UtcNow.AddSeconds(PackSeconds));
         }
         catch (Exception e)
         {
             Fail(vault, account, e);
         }
     }
+
+    /// <summary>
+    /// Step 2b: look on the world's thread, where the packs are filled, whether all have their contents; if not, look again soon.
+    /// </summary>
+    private static void WaitForPacks(Vault vault, VaultBox box, uint account, DateTime until) => WorldManager.EnqueueAction(new ActionEventDelegate(() =>
+    {
+        if (box.Inventory.Values.OfType<Container>().All(pack => pack.InventoryLoaded))
+            Finish(vault, box, account, false);
+        else if (DateTime.UtcNow > until)
+            Fail(vault, account, new TimeoutException($"the contents of a pack did not arrive within {PackSeconds} seconds"));
+        else
+            Task.Delay(50).ContinueWith(_ => WaitForPacks(vault, box, account, until));
+    }));
 
     /// <summary>Step 3: ready to be shown.</summary>
     private static void Finish(Vault vault, VaultBox box, uint account, bool made)

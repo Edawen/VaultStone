@@ -1,6 +1,6 @@
 # Vault Stone
 
-**v1.0.0** - a mod for the [ACEmulator](https://emulator.ac/) server (Asheron's Call)
+**v1.1.0** - a mod for the [ACEmulator](https://emulator.ac/) server (Asheron's Call)
 
 A red stone in town. Use it, and a storage window opens that all characters of your account share. One character puts things in, the next one takes them out: no more dropping things on the ground and hoping while you log in with the other character.
 
@@ -17,13 +17,13 @@ A red stone in town. Use it, and a storage window opens that all characters of y
 3. Start the server. The console says
 
    ```
-   [VaultStone] v1.0.0: 1 stone(s), 100 slots for each account
+   [VaultStone] v1.1.0: 25 stone(s), 100 slots for each account
    ```
 
    and, as soon as somebody comes near Holtburg, `[VaultStone] stone placed in Holtburg`.
-4. The first stone stands in Holtburg next to the blue Bind Stone, at 42.2N 33.8E. For more stones see the command below.
+4. A stone stands next to the blue Bind Stone in 25 towns: Al-Arqas, Al-Jalima, Arwic, Baishi, Cragstone, Eastham, Glenden Wood, Hebian-to, Holtburg, Khayyaban, Lin, Lytelthorpe, Mayoi, Nanto, Qalabar, Rithwic, Samsur, Sawato, Shoushi, Tou-Tou, Tufa, Uziz, Yanshi, Yaraq and Zaikhal. For other places see the commands below.
 
-**Update:** stop the server, replace the two files, start it. Settings and vaults stay.
+**Update:** stop the server, replace the two files, start it. Settings and vaults stay. Coming from v1.0.0, which only had Holtburg, type `/vaultstone towns` once to get the other stones.
 **Remove:** stop the server, delete the folder. What is in the vaults stays in the database and is back when the mod is back.
 
 Made for ACE 1.79.4861 (.NET 10). After an update of ACE the mod may need to be built again.
@@ -39,6 +39,7 @@ Attuned things are refused. That is ACE's own rule for chests.
 | Command | What it does |
 |---|---|
 | `/vaultstone list` | shows all stones |
+| `/vaultstone towns` | adds a stone in each of the 25 towns that has none yet |
 | `/vaultstone here Rithwic` | puts a stone called Rithwic where you stand, or moves it there |
 | `/vaultstone remove Rithwic` | takes it away; the vaults are not touched |
 
