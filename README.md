@@ -58,7 +58,14 @@ If you make a vault smaller than what is already in it, nothing is lost, but not
 
 ## Build it yourself
 
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download) and the folder of your ACE server.
+You need:
+
+- **The folder of your ACE server.** You don't need the source of ACE.
+- **A development environment,** the program that you write, build and examine code in:
+  - [Visual Studio 2026 Community](https://visualstudio.microsoft.com/vs/community/) (Windows, free for one person). In its installer, tick *.NET desktop development*; that brings the .NET 10 SDK along. Visual Studio 2022 is too old for .NET 10.
+  - or [Visual Studio Code](https://code.visualstudio.com/) (Windows, Linux, Mac) with the extension *C# Dev Kit*, and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+Only to build the mod as it is, the SDK alone is enough. Type `dotnet --list-sdks` to see whether it is there: one line must begin with *10*.
 
 ```
 cd src
