@@ -3,6 +3,11 @@
 Version numbers are `vMAJOR.MINOR.PATCH`: PATCH for corrections, MINOR for new features, MAJOR when the owner of a server has to do something (for example a changed Settings.json).
 The number is in `src/VaultStone.csproj`, `src/Meta.json` and here.
 
+## v1.1.1 - 2026-12-28
+
+- Corrected: **double-clicking a stone sometimes did nothing.** The vault opened and was closed again one second later, because the game showed the stone 2.4 m beside the place where the server had it. It depended on the order in which the game heard of things, so it came and went from one login to the next, most often after a restart of the server. docs/HOW_IT_WORKS.md, part 8, has the details.
+- Settings, vaults, and what is in them, are not changed.
+
 ## v1.1.0 - 2026-12-27
 
 - Stones in 25 towns instead of only in Holtburg, each a few steps from the blue Bind Stone. The places were found with the server's own physics (level, nothing within 4 m) and then looked at in the game.

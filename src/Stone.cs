@@ -17,7 +17,7 @@ using ACE.Server.WorldObjects;
 namespace VaultStone;
 
 /// <summary>
-/// The place of a stone. Players bump into it but don't see it. What they see and use is the vault of their own account
+/// The place of a stone. Players don't notice it. What they see, use and bump into is the vault of their own account
 /// (<see cref="VaultBox"/>), which this puts here as long as somebody of that account is near.
 /// </summary>
 /// <remarks>

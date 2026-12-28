@@ -19,7 +19,7 @@ For people who want to write a mod for ACEmulator, or change this one. The sourc
 ```
         what is in the world at the stone                      who gets to see it
 
-        Stone      solid, not drawn, can't be selected         everybody (they bump into it)
+        Stone      only a place: not drawn, can't be selected  everybody (nobody notices it)
         VaultBox   vault of account 1, looks like a red stone  only players of account 1
         VaultBox   vault of account 2, looks like a red stone  only players of account 2
 ```
@@ -34,7 +34,7 @@ When a player uses a container, the game remembers its guid. When the server the
 
 ## What happens, step by step
 
-1. **The server starts.** ACE makes a `Mod` and calls `Initialize`. The settings are read and the three patches are put in place.
+1. **The server starts.** ACE makes a `Mod` and calls `Initialize`. The settings are read and the four patches are put in place.
 2. **Somebody comes near Holtburg.** ACE loads the landblock. The patch `LandblockLoaded` runs at the end of that and puts a `Stone` there.
 3. **Every second** the stone looks which players are near (`Stone.Look`). For each it asks for the vault of the account (`Vaults.Get`).
 4. **First time:** the vault is read from the database on another thread, or made if the account has none. The stone doesn't wait; the next looks will find it ready.
@@ -69,15 +69,20 @@ ACE can delete things in the database that have no owner and no place (`PurgeOrp
 Landblocks can run on different threads. Only the thread of a landblock may change what is in it. That is why placing and removing is put into the landblock's queue instead of being done at once, and why the vault makes the way from one town to another in two steps: leave there, then appear here.
 
 ### 8. Many things in the same spot (`Weenies.Box`)
-Solid things push each other away. So the vaults are "ethereal", and the invisible `Stone` is the solid one.
+Solid things push each other away. So in the server the vaults and the invisible `Stone` are "ethereal": things pass through them. A player should bump into the stone all the same, so the message that shows the vault to its owner says "solid" (`SolidForItsOwner`). Their game knows no other solid thing in that spot.
 
-## The three changes to ACE
+Up to v1.1.0 the invisible `Stone` was solid and the vault ethereal. That looked right most of the time. But the game client looks for a free spot for every new thing, ethereal or not. If it heard of the solid `Stone` first, it drew the vault 2.4 m beside it. The server knew nothing of that: it found the player close enough and opened the vault, and one second later the client found the player too far away and closed it. The player saw a double click that did nothing.
+
+A trap on the way: ACE keeps "ethereal" twice, as a bit of `PhysicsState` and as a property of its own (`PropertyBool.Ethereal`). If a weenie has both, the property wins, and both of our models have one that says no.
+
+## The four changes to ACE
 
 | Patch | Method | Why |
 |---|---|---|
 | `LandblockLoaded` | `Landblock.SpawnDynamicShardObjects`, after it | to place the stones each time a landblock is loaded |
 | `StonesAreNotSaved` | `WorldObject.IsDynamicThatShouldPersistToShard`, after it | the stones come from Settings.json; saved ones would be there twice |
 | `OnlyYourOwn` | `Player.TrackObject`, before it | each player only gets their own vault |
+| `SolidForItsOwner` | `WorldObject.SerializePhysicsData`, around it | the vault is ethereal in the server, but the player's game is told that it is solid |
 
 If a new version of ACE renames one of these methods, Harmony reports it when the mod is loaded.
 

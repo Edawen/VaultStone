@@ -51,8 +51,19 @@ internal static class Weenies
     }
 
     /// <summary>
-    /// The place in town: players bump into it, but it isn't drawn and can't be selected. What they see is their vault, which stands in
-    /// the same spot.
+    /// Ethereal = things pass through it. Each flag is written down twice: as a bit of PhysicsState and as a property of its own. If
+    /// both are there, ACE goes by the property, and the Bind Stone has one that says "not ethereal".
+    /// </summary>
+    private static void MakeEthereal(Weenie w, PhysicsState more = 0)
+    {
+        w.PropertiesInt[PropertyInt.PhysicsState] = (int)(PhysicsState.Ethereal | PhysicsState.IgnoreCollisions | more);
+        w.PropertiesBool[PropertyBool.Ethereal] = true;
+        w.PropertiesBool[PropertyBool.IgnoreCollisions] = true;
+    }
+
+    /// <summary>
+    /// The place in town. It isn't drawn, can't be selected and nothing bumps into it. What players see, use and bump into is their
+    /// vault, which stands in the same spot.
     /// </summary>
     public static Weenie Stone()
     {
@@ -60,7 +71,7 @@ internal static class Weenies
         w.PropertiesString[PropertyString.Name] = "Vault Stone (place)";
         w.PropertiesString.Remove(PropertyString.Use);
         w.PropertiesString.Remove(PropertyString.UseMessage);
-        w.PropertiesInt[PropertyInt.PhysicsState] |= (int)PhysicsState.NoDraw;
+        MakeEthereal(w, PhysicsState.NoDraw);
         w.PropertiesInt[PropertyInt.ShowableOnRadar] = (int)RadarBehavior.ShowNever;
         w.PropertiesBool[PropertyBool.UiHidden] = true;
         return w;
@@ -85,9 +96,9 @@ internal static class Weenies
         w.PropertiesInt[PropertyInt.ItemsCapacity] = Math.Clamp(s.ItemSlots, 1, 255);
         w.PropertiesInt[PropertyInt.ContainersCapacity] = Math.Clamp(s.PackSlots, 0, 24);
 
-        // Ethereal = things pass through it. Vaults of several accounts stand in the same spot, and solid ones would push each other
-        // away. Players still bump into the stone, because the thing from Stone() is there too, and that one is solid.
-        w.PropertiesInt[PropertyInt.PhysicsState] = (int)(PhysicsState.Ethereal | PhysicsState.IgnoreCollisions);
+        // Vaults of several accounts stand in the same spot, and solid ones would push each other
+        // away. A player's game only knows the vault of its own account, and is told that it is solid: see SolidForItsOwner in Mod.cs.
+        MakeEthereal(w);
 
         w.PropertiesInt[PropertyInt.ShowableOnRadar] = (int)RadarBehavior.ShowAlways;
         w.PropertiesInt[PropertyInt.RadarBlipColor] = (int)RadarColor.Red;

@@ -1,6 +1,6 @@
 # Vault Stone
 
-**v1.1.0** - a mod for the [ACEmulator](https://emulator.ac/) server (Asheron's Call)
+**v1.1.1** - a mod for the [ACEmulator](https://emulator.ac/) server (Asheron's Call)
 
 A red stone in town. Use it, and a storage window opens that all characters of your account share. One character puts things in, the next one takes them out: no more dropping things on the ground and hoping while you log in with the other character.
 
@@ -17,7 +17,7 @@ A red stone in town. Use it, and a storage window opens that all characters of y
 3. Start the server. The console says
 
    ```
-   [VaultStone] v1.1.0: 25 stone(s), 100 slots for each account
+   [VaultStone] v1.1.1: 25 stone(s), 100 slots for each account
    ```
 
    and, as soon as somebody comes near Holtburg, `[VaultStone] stone placed in Holtburg`.
@@ -85,7 +85,7 @@ The result is in `src\bin\Release`: `VaultStone.dll` and `Meta.json`.
 
 | | |
 |---|---|
-| `src/Mod.cs` | start and stop, placing the stones, the command, the three changes to ACE |
+| `src/Mod.cs` | start and stop, placing the stones, the command, the four changes to ACE |
 | `src/Stone.cs` | the place in town: looks who is near and brings their vaults |
 | `src/VaultBox.cs` | the vault: who may open it, how it is saved |
 | `src/Vaults.cs` | finds the vaults in the database and reads them |

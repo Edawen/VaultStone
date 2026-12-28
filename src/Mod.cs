@@ -8,6 +8,7 @@
 //   * LandblockLoaded   Harmony patch: whenever a piece of the world is loaded, its stones are placed
 //   * StonesAreNotSaved Harmony patch: the stones come from Settings.json, so ACE must not store them as well
 //   * OnlyYourOwn       Harmony patch: a player is only told about the vault of their own account
+//   * SolidForItsOwner  Harmony patch: and that it is solid
 //
 // Harmony changes methods of a running .NET program. A "Postfix" runs after the original method, a "Prefix" before it (and can
 // stop the original by returning false). ACE's own files stay as they are.
@@ -16,6 +17,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Numerics;
 
@@ -275,4 +277,31 @@ internal static class OnlyYourOwn
 {
     private static bool Prefix(Player __instance, WorldObject worldObject)
         => worldObject is not VaultBox box || box.BelongsTo(__instance);
+}
+
+/// <summary>
+/// Players should bump into a stone. In the server all vaults are ethereal (see <see cref="Weenies.Box"/>), so this changes the message
+/// "there is a thing here" for vaults: solid. The only thing in this spot that the player's game knows of besides the vault is the
+/// place, which is ethereal.
+/// </summary>
+/// <remarks>
+/// Up to v1.1.0 it was the other way around: solid place, ethereal vault. But the game looks for a free spot for every new thing, also
+/// for ethereal ones. If it heard of the place first, the vault was shown 2.4 m beside it. The server then found the player close
+/// enough and opened the vault, and one second later the game found him too far away and closed it again.
+/// </remarks>
+[HarmonyPatch(typeof(WorldObject), "SerializePhysicsData")]
+internal static class SolidForItsOwner
+{
+    private static void Prefix(BinaryWriter writer, out long __state) => __state = writer.BaseStream.Position;
+
+    // The message begins with 4 bytes that say what follows; the next 4 are the state.
+    private static void Postfix(WorldObject __instance, BinaryWriter writer, long __state)
+    {
+        if (__instance is not VaultBox)
+            return;
+        var end = writer.BaseStream.Position;
+        writer.BaseStream.Position = __state + 4;
+        writer.Write((uint)PhysicsState.IgnoreCollisions);         // means "doesn't care who bumps into it"; without Ethereal it is solid
+        writer.BaseStream.Position = end;
+    }
 }

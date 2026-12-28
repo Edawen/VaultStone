@@ -9,7 +9,7 @@
   -->
   <PropertyGroup>
     <!-- The one place for the version, apart from Meta.json (ACE shows that one). Keep both and CHANGELOG.md the same. -->
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <TargetFramework>net10.0</TargetFramework>             <!-- the one ACE is built for -->
     <AssemblyName>VaultStone</AssemblyName>
     <RootNamespace>VaultStone</RootNamespace>
